@@ -1,0 +1,20 @@
+<%- include("partials/header.ejs") %>
+
+<main class="container">
+  <h1 class="mt-4">Recent Posts</h1>
+
+  <% if (locals.posts && posts.length > 0) { %> <% posts.forEach(function(post)
+  { %>
+  <div class="post-preview mb-5">
+    <h2><%= post.title %></h2>
+    <p><%= post.content %></p>
+    <hr />
+  </div>
+  <% }) %> <% } else { %>
+  <div class="alert alert-info mt-4">
+    No posts yet. <a href="/compose">Write your first post!</a>
+  </div>
+  <% } %>
+</main>
+
+<%- include("partials/footer.ejs") %>
